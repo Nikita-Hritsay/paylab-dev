@@ -11,16 +11,16 @@ import tools.jackson.databind.json.JsonMapper;
 public class LiqPayConfig {
 
     @Bean
-    public LiqPay liqPay(@Value("${public_key}") String publicKey,
-                         @Value("${private_key}") String privateKey) {
+    public LiqPay liqPay(@Value("${liqpay.public_key}") String publicKey,
+                         @Value("${liqpay.private_key}") String privateKey) {
         return new LiqPay(publicKey, privateKey);
     }
 
     @Bean
     public LiqPayProviderService liqPayProviderService(LiqPay liqPay,
                                                        JsonMapper jsonMapper,
-                                                       @Value("${public_key}") String publicKey,
-                                                       @Value("${private_key}") String privateKey) {
+                                                       @Value("${liqpay.public_key}") String publicKey,
+                                                       @Value("${liqpay.private_key}") String privateKey) {
         return new LiqPayProviderService(liqPay, jsonMapper, publicKey, privateKey);
     }
 }
